@@ -1,11 +1,8 @@
 import Dashboard from "views/Dashboard";
-import Managers from "views/Admin/Managers";
-import Clients from "views/Admin/Clients";
-import ContactManager from "views/Admin/ContactManager";
-import AddManager from "views/Admin/CRUD/AddManager";
-import Icons from "views/Icons";
+
 import Reclamations from "views/Manager/Reclamations";
 import RecDetails from "views/Manager/RecDetails";
+import ContacterClient from "views/Manager/ContacterClient";
 
 var routes = [
     {
@@ -23,29 +20,14 @@ var routes = [
       component: <Reclamations />,
       layout: "/manager",
     },
-    /*{
-      path: "/managers",
-      name: "Managers",
-      icon: "tim-icons icon-badge",
-      component: <Managers />,
-      layout: "/manager",
-    },
-    {
-      path: "/clients",
-      name: "Clients",
-      icon: "tim-icons icon-badge",
-      component: <Clients />,
-      layout: "/manager",
-    },
-    {
-      path: "/icons",
-      name: "Icons",
-      component: <Icons />,
-      layout: "/manager",
-    },*/
     {
       path: "/details/:idB",
       component: <RecDetails />,
+      layout: "/manager",
+    },
+    {
+      path: "/contact/:idB",
+      component: <ContacterClient />,
       layout: "/manager",
     },
   ];

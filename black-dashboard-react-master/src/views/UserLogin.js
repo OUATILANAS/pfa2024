@@ -57,9 +57,24 @@ function UserLogin(props) {
     }
 
     AuthService.login(state.username, state.password)
-      .then(() => {
-        props.router.navigate("/profile");
-        window.location.reload();
+      .then((user) => {
+        // Store user information in local storage for further use
+        localStorage.setItem('user', JSON.stringify(user));
+
+        // Redirect based on user role or any other criteria
+        switch (user.roles[0]) {
+          case "ROLE_ADMIN":
+            props.router.navigate("/admin");
+            break;
+          case "ROLE_MODERATOR":
+            props.router.navigate("/manager");
+            break;
+          case "ROLE_USER":
+            props.router.navigate("/client");
+            break;
+          default:
+            props.router.navigate("/login");
+        }
       })
       .catch((error) => {
         const resMessage =

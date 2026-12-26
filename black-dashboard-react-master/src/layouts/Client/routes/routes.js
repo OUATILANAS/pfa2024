@@ -3,6 +3,9 @@ import Managers from "views/Admin/Managers";
 import Clients from "views/Admin/Clients";
 import ContactManager from "views/Admin/ContactManager";
 import AddManager from "views/Admin/CRUD/AddManager";
+import AddReclamation from "views/Client/CRUD/AddReclamation";
+import ListReclamation from "views/Client/ListReclamation";
+import ViewReclamation from "views/Client/ViewReclamation";
 
 
 var routes = [
@@ -15,17 +18,22 @@ var routes = [
       layout: "/client",
     },
     {
-      path: "/managers",
-      name: "Managers",
+      path: "/add-reclamation",
+      name: "Ajouter une Reclamation",
       icon: "tim-icons icon-badge",
-      component: <Managers />,
+      component: <AddReclamation />,
       layout: "/client",
     },
     {
-      path: "/clients",
-      name: "Clients",
+      path: "/liste-reclamation",
+      name: "Liste des reclamations",
       icon: "tim-icons icon-badge",
-      component: <Clients />,
+      component: <ListReclamation />,
+      layout: "/client",
+    },
+    {
+      path: "/view-reclamation",
+      component: <ViewReclamation />,
       layout: "/client",
     },
     {

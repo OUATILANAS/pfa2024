@@ -128,7 +128,7 @@ function RecDetails() {
           const pieces = [reclamationData.pieceJointe]; // Assuming pieceJointe is a single file in this case
       
           for (const piece of pieces) {
-            const pieceUrl = `/reclamations/reclamation/${reclamationId}/piece/${piece}`;
+            const pieceUrl = `http://localhost:8081/reclamations/reclamation/${reclamationId}/piece/${piece}`;
             const pieceResponse = await axios.get(pieceUrl, { responseType: "arraybuffer" });
             zip.file(piece, pieceResponse.data);
           }

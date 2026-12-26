@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Button, CardHeader, Col, Input, Row, Card, CardTitle, CardBody, Table, ButtonGroup, Badge } from "reactstrap";
 import { Link } from "react-router-dom";
@@ -6,11 +5,13 @@ import axios from "axios";
 
 function Reclamations() {
     const [reclamations, setReclamations] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
 
     const getReclamations = async () => {
         try {
             const response = await axios.get('http://localhost:8081/reclamations/all');
             setReclamations(response.data);
+            console.log(response.data)
 
         } catch (error) {
             console.log(error);
@@ -21,18 +22,27 @@ function Reclamations() {
         getReclamations();
     }, []);
 
+  
+    const handleSearch = (e) => {
+        setSearchTerm(e.target.value);
+    };
+
     const renderReclamationsTable = (status) => {
         const filteredReclamations = reclamations.filter(reclamation => reclamation.status === status);
-        const reclamationsList = filteredReclamations.slice(0, 10).map(reclamation => {
+        const filteredData = filteredReclamations.filter((item) => {
+            // Modify the condition based on your search requirements
+            return item.user.cin?.toLowerCase()?.includes(searchTerm?.toLowerCase());
+    
+        });
+        const reclamationsList = filteredData.slice(0, 10).map(reclamation => {
             const service = reclamation.service ? reclamation.service.service : '';
             const criticiteValue = reclamation.criticite;
             const status = reclamation.status;
-    
             let badgeVariant;
             let criticiteLabel;
-    
+
             let statusBadge;
-    
+
             if (status === 'EN COURS') {
                 statusBadge = 'warning';
             } else if (status === 'VALIDE') {
@@ -40,7 +50,7 @@ function Reclamations() {
             } else if (status === 'REFUS') {
                 statusBadge = 'danger';
             }
-    
+
             if (criticiteValue === false) {
                 badgeVariant = 'warning';
                 criticiteLabel = 'Normal';
@@ -48,7 +58,7 @@ function Reclamations() {
                 badgeVariant = 'danger';
                 criticiteLabel = 'High';
             }
-    
+
             return <tr key={reclamation.id}>
                 <td style={{ whiteSpace: 'nowrap' }}>{reclamation.id}</td>
                 <td>{service}</td>
@@ -64,6 +74,7 @@ function Reclamations() {
                 </td>
                 <td className="text-center">
                     <ButtonGroup>
+                        <Button size="sm" color="success" tag={Link} to={"/manager/contact/" + reclamation.id}><i className="tim-icons icon-email-85" /></Button>
                         <Button size="sm" color="primary" tag={Link} to={"/manager/details/" + reclamation.id}><i className="tim-icons icon-alert-circle-exc" /></Button>
                     </ButtonGroup>
                 </td>
@@ -71,8 +82,8 @@ function Reclamations() {
         });
 
         return (
-            
-            <Table key={status}  responsive>
+
+            <Table key={status} responsive>
                 <thead className="text-primary">
                     <tr>
                         <th>#</th>
@@ -101,7 +112,7 @@ function Reclamations() {
                         <h3>Gérer les Reclamations</h3>
                     </Col>
                     <Col xs={12} md={7} xl={7}>
-                        <Input placeholder="Search" type="text" name="search" />
+                        <Input placeholder="Search" type="text" name="search" value={searchTerm} onChange={handleSearch} />
                     </Col>
                 </Row>
                 <Row className="mt-3">

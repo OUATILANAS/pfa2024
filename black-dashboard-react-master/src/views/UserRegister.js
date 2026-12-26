@@ -24,15 +24,44 @@ const vpassword = (value) => {
   return null;
 };
 
+const vnom = (value) => {
+  if (value.length < 3 || value.length > 20) {
+    return "The nom must be between 3 and 20 characters.";
+  }
+  return null;
+};
+
+const vprenom = (value) => {
+  if (value.length < 3 || value.length > 20) {
+    return "The prenom must be between 3 and 20 characters.";
+  }
+  return null;
+};
+
+const vcin = (value) => {
+  // Customize the validation logic for CIN as needed
+  // For example, you might want to check length, format, etc.
+  if (value.length !== 8) {
+    return "CIN must be 8 characters long.";
+  }
+  return null;
+};
+
 function UserRegister() {
   const [state, setState] = useState({
     username: "",
     email: "",
     password: "",
+    nom: "",
+    prenom: "",
+    cin: "",
     errors: {
       username: "",
       email: "",
       password: "",
+      nom: "",
+      prenom: "",
+      cin: "",
     },
     message: "",
     successful: false,
@@ -60,8 +89,6 @@ function UserRegister() {
     });
   };
 
-  const navigate = useNavigate();
-
   const onChangePassword = (e) => {
     setState({
       ...state,
@@ -73,6 +100,41 @@ function UserRegister() {
     });
   };
 
+  const onChangeNom = (e) => {
+    setState({
+      ...state,
+      nom: e.target.value,
+      errors: {
+        ...state.errors,
+        nom: "",
+      },
+    });
+  };
+
+  const onChangePrenom = (e) => {
+    setState({
+      ...state,
+      prenom: e.target.value,
+      errors: {
+        ...state.errors,
+        prenom: "",
+      },
+    });
+  };
+
+  const onChangeCin = (e) => {
+    setState({
+      ...state,
+      cin: e.target.value,
+      errors: {
+        ...state.errors,
+        cin: "",
+      },
+    });
+  };
+
+  const navigate = useNavigate();
+
   const handleRegister = (e) => {
     e.preventDefault();
 
@@ -80,16 +142,26 @@ function UserRegister() {
       username: vusername(state.username),
       email: email(state.email),
       password: vpassword(state.password),
+      nom: vnom(state.nom),
+      prenom: vprenom(state.prenom),
+      cin: vcin(state.cin),
     };
 
-    if (!state.username.trim() || !state.email.trim() || !state.password.trim()) {
+    if (
+      !state.username.trim() ||
+      !state.email.trim() ||
+      !state.password.trim() ||
+      !state.nom.trim() ||
+      !state.prenom.trim() ||
+      !state.cin.trim()
+    ) {
       setState({
         ...state,
         successful: false,
-        message: "This field is important.",
+        message: "All fields are important.",
       });
     } else if (Object.values(errors).every((error) => !error)) {
-      AuthService.register(state.username, state.email, state.password)
+      AuthService.register(state.username, state.email, state.password, state.nom, state.prenom, state.cin)
         .then((response) => {
           setState({
             ...state,
@@ -178,6 +250,54 @@ function UserRegister() {
                   {state.errors.password && (
                     <div className="alert alert-danger" role="alert">
                       {state.errors.password}
+                    </div>
+                  )}
+                </div>
+                <div className="form-group">
+                  <label htmlFor="nom">Nom</label>
+                  <Input
+                    type="text"
+                    className="form-control"
+                    name="nom"
+                    value={state.nom}
+                    onChange={onChangeNom}
+                    required
+                  />
+                  {state.errors.nom && (
+                    <div className="alert alert-danger" role="alert">
+                      {state.errors.nom}
+                    </div>
+                  )}
+                </div>
+                <div className="form-group">
+                  <label htmlFor="prenom">Prenom</label>
+                  <Input
+                    type="text"
+                    className="form-control"
+                    name="prenom"
+                    value={state.prenom}
+                    onChange={onChangePrenom}
+                    required
+                  />
+                  {state.errors.prenom && (
+                    <div className="alert alert-danger" role="alert">
+                      {state.errors.prenom}
+                    </div>
+                  )}
+                </div>
+                <div className="form-group">
+                  <label htmlFor="cin">CIN</label>
+                  <Input
+                    type="text"
+                    className="form-control"
+                    name="cin"
+                    value={state.cin}
+                    onChange={onChangeCin}
+                    required
+                  />
+                  {state.errors.cin && (
+                    <div className="alert alert-danger" role="alert">
+                      {state.errors.cin}
                     </div>
                   )}
                 </div>

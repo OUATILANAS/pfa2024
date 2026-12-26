@@ -49,4 +49,9 @@ public class ReclamationService {
 
         return Optional.empty(); // Indicate failure if reclamation with the given ID doesn't exist
     }
+
+    public List<Reclamation> getReclamationsByUserId(Long userId) {
+        
+        return reclamationRepository.findByUserId(userId);
+    }
 }

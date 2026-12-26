@@ -29,7 +29,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 @RequestMapping("/reclamations")
 public class ReclamationController {
@@ -52,6 +52,28 @@ public class ReclamationController {
         rec.setCriticite(criticite);
         rec.setCommentaire(commentaire);
         rec.setMotifMgr(motifMgr);
+        rec.setStatus(status);
+        rec.setService(service);
+        rec.setUser(user);
+        rec.setPieceJointe(saveImage(pieceJointe));
+
+
+        return reclamationService.save(rec);
+    }
+    
+    @PostMapping("/save_client")
+    public Reclamation save2(@RequestParam("motif") String motif,
+                      @RequestParam("criticite") boolean criticite,
+                      @RequestParam("commentaire") String commentaire,
+                      @RequestParam("status") String status,
+                      @RequestParam("pieceJointe") MultipartFile pieceJointe,
+                      @RequestParam("service") Services service,
+                      @RequestParam("user") List<User> user) {
+
+        Reclamation rec = new Reclamation();
+        rec.setMotif(motif);
+        rec.setCriticite(criticite);
+        rec.setCommentaire(commentaire);
         rec.setStatus(status);
         rec.setService(service);
         rec.setUser(user);
@@ -104,6 +126,11 @@ public class ReclamationController {
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    @GetMapping("/user/{userId}")
+    public List<Reclamation> getReclamationsByUser(@PathVariable Long userId) {
+        return reclamationService.getReclamationsByUserId(userId);
     }
 
 

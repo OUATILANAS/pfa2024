@@ -29,6 +29,11 @@ import ContactManager from "views/Admin/ContactManager";
 import AddManager from "views/Admin/CRUD/AddManager";
 import UserRegister from "views/UserRegister";
 
+import AddClients from "views/Admin/CRUD/AddClients";
+import UpdateManager from "views/Admin/CRUD/UpdateManager";
+import UpdateClients from "views/Admin/CRUD/UpdateClients";
+import ProfileData from "views/Admin/profileData";
+
 var routes = [
   {
     path: "/dashboard",
@@ -67,7 +72,36 @@ var routes = [
     component: <UserRegister />,
     layout: "/admin",
   },
-
+  {
+    path: "/contact/:idB",
+    component: <ContactManager />,
+    layout: "/admin",
+  },
+  {
+    path: "/addmanager",
+    component: <AddManager />,
+    layout: "/admin",
+  },
+  {
+    path: "/updateManager",
+    component: <UpdateManager />,
+    layout: "/admin",
+  },
+  {
+    path: "/addclients",
+    component: <AddClients/>,
+    layout: "/admin",
+  },
+  {
+    path: "/UpdateClients",
+    component: <UpdateClients/>,
+    layout: "/admin",
+  },
+  {
+    path: "/profile",
+    component: <ProfileData />,
+    layout: "/admin",
+  },
  /* {
     path: "/icons",
     name: "Icons",
